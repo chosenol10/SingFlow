@@ -1,0 +1,19 @@
+# Hướng dẫn làm việc trong SingFlow
+
+Áp dụng cho toàn repo. Tài liệu viết bằng tiếng Việt. Dùng tiếng Anh cho tên kiểu dữ liệu và mã nguồn.
+
+## Trước khi làm
+
+- Đọc [PRD](docs/PRD.md), [bảng công việc](docs/ROADMAP.md) và [phạm vi từng vai trò](docs/AI_TEAM.md). Chọn một mã việc có đủ đầu vào. Kiểm tra git status để giữ nguyên thay đổi của người khác.
+- Ghi người nhận việc và trạng thái đang làm trong bảng. Nếu thay đổi đơn vị thời gian hoặc cấu trúc dữ liệu, cập nhật hợp đồng và ca kiểm thử trong cùng thay đổi.
+- Đặt tên nhánh theo mẫu feat/A01-pitch hoặc docs/P01-interviews khi làm tính năng mới.
+
+## Trong khi làm
+
+- Dùng tín hiệu tổng hợp và bài tự soạn cho kiểm thử. Không đưa bản ghi cá nhân, khóa ký, bí mật hoặc nhạc chưa rõ quyền vào Git.
+- Không thêm truyền dữ liệu, SDK theo dõi hoặc dịch vụ trả phí nếu chưa thống nhất phạm vi với chủ dự án.
+- Khi chưa có dự án Xcode, chỉ báo cáo những kiểm tra thực sự chạy được. Không suy ra kết quả trên iPhone từ mô phỏng.
+
+## Bàn giao
+
+Ghi mã việc, file đổi, cách tái hiện, kết quả đo, giới hạn và việc kế tiếp. Chỉ đánh dấu hoàn tất khi có bằng chứng đạt tiêu chí trong bảng. Với lỗi mic hoặc đồng bộ, ghi cả thiết bị, phiên bản hệ điều hành và đường âm thanh.
