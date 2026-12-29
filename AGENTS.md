@@ -16,4 +16,6 @@
 
 ## Bàn giao
 
+Với mỗi bước phát triển, giao bản chạy được theo [lộ trình](docs/ROADMAP.md). Tích hợp chức năng vào luồng thật, thử lại các chức năng cũ và điền biên bản. Khi mới có mã nguồn, giao diện mô phỏng hoặc kết quả kiểm thử riêng lẻ, giữ bước ở trạng thái đang làm. Chỉ chuyển sang bước tiếp theo sau khi người nhận đã dùng thử và xác nhận đạt.
+
 Ghi mã việc, file đổi, cách tái hiện, kết quả đo, giới hạn và việc kế tiếp. Chỉ đánh dấu hoàn tất khi có bằng chứng đạt tiêu chí trong bảng. Với lỗi mic hoặc đồng bộ, ghi cả thiết bị, phiên bản hệ điều hành và đường âm thanh.

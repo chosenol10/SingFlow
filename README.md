@@ -11,4 +11,4 @@ Repo hiện chứa tài liệu thiết kế. Chưa có ứng dụng chạy đư�
 3. Khi xây dựng, dùng [Kiến trúc](docs/ARCHITECTURE.md), [Đặc tả âm thanh](docs/AUDIO.md) và [Kế hoạch kiểm thử](docs/TESTING.md).
 4. Trước khi mời người thử, xem [Bảo mật và quyền riêng tư](SECURITY.md) cùng [Nội dung, phát hành và vận hành](docs/RELEASE.md).
 
-**Mốc đầu tiên** là một câu luyện tự soạn chạy trên iPhone thật. Người tập nhìn được nốt đích, hát vào mic, thấy đường cao độ và thử lại. Chỉ mở rộng thư viện khi đã kiểm chứng đồng bộ, nhu cầu người dùng và quyền sử dụng nội dung.
+**Mỗi bước có một bản dùng được.** Bước 01 cho nghe và tập theo một câu ngoại tuyến trên iPhone. Bước 02 thêm lời chạy theo nốt. Bước 03 thêm phản hồi giọng thật qua mic. Xem [11 bước và cách tự kiểm tra từng bản](docs/ROADMAP.md).

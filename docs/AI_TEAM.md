@@ -15,7 +15,7 @@ Một người có thể điều phối các vai trò trong nhiều phiên làm 
 
 ## Cách giao việc
 
-Đợt đầu có thể giao P01, C01, I01 và A01 độc lập. Để iOS sở hữu file dự án Xcode. Audio bàn giao module riêng. Khi có xung đột hợp đồng, điều phối chốt một phiên bản trong [kiến trúc](ARCHITECTURE.md) trước khi tích hợp.
+Giao theo từng bước trong [lộ trình](ROADMAP.md). Bước 01 ghép C01 và I01 thành một bản nghe được trên iPhone. P01 chạy song song. Đến bước 03, ghép A01 với I02 và Q01 để người tập nhìn thấy giọng thật. iOS phụ trách tích hợp và cài bản dùng thử, QA kiểm tra lại các bước trước. Điều phối ghi nhận phản hồi trước khi chuyển bước.
 
 ### Mẫu giao A01
 
