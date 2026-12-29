@@ -15,6 +15,16 @@ Một người có thể điều phối các vai trò trong nhiều phiên làm 
 
 ## Cách giao việc
 
+### Năng lực cần có theo thời điểm
+
+| Ưu tiên | Người phụ trách | Đầu ra cần kiểm tra |
+|---|---|---|
+| P0 · Từ bước 01 | Product, iOS, Audio, Security, QA | Mục tiêu người dùng, kiến trúc, bản iOS chạy thật, kiểm thử tự động cho logic đã có, rà soát dữ liệu và các mục đến hạn trong [bảng phát hành](READINESS.md) |
+| P1 · Trước beta và phát hành | iOS, QA, Release, Content, Security | Rà soát code, build và test tự động, phân phối, hồ sơ quyền, khai báo riêng tư. Chủ dự án duyệt ngân sách và kiểm tra thanh toán trước khi bán |
+| P2 · Duy trì sau phát hành | Product, Release, QA, Audio | So sánh lỗi, hiệu năng, chi phí và phản hồi theo từng phiên bản. Chỉ dùng dữ liệu được phép. Kênh hỗ trợ và quy trình sự cố tối thiểu phải có từ beta |
+
+Chủ dự án quyết định vấn đề pháp lý, quyền sử dụng và thương mại sau khi xem hồ sơ, tham vấn chuyên gia khi cần. AI tổng hợp bằng chứng và nêu phần chưa xác minh.
+
 Giao theo từng bước trong [lộ trình](ROADMAP.md). Bước 01 ghép C01 và I01 thành một bản nghe được trên iPhone. P01 chạy song song. Đến bước 03, ghép A01 với I02 và Q01 để người tập nhìn thấy giọng thật. iOS phụ trách tích hợp và cài bản dùng thử, QA kiểm tra lại các bước trước. Điều phối ghi nhận phản hồi trước khi chuyển bước.
 
 ### Mẫu giao A01

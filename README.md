@@ -6,6 +6,8 @@ Repo hiện chứa tài liệu thiết kế. Chưa có ứng dụng chạy đư�
 
 ## Bắt đầu
 
+Theo dõi song song [11 bước bàn giao bản dùng được](docs/ROADMAP.md) và [24 tiêu chí sẵn sàng phát hành](docs/READINESS.md).
+
 Đọc trước [Mục tiêu đầu tiên và cách đo sau hai lượt hát](docs/GOAL.md). Ba bản đầu cùng phục vụ một việc là giúp người tập tự sửa một chữ hát lệch.
 
 1. Đọc [Yêu cầu sản phẩm](docs/PRD.md) và [Luồng màn hình](docs/UX.md) để hiểu buổi tập đầu tiên.

@@ -8,6 +8,8 @@
 
 ## Cách nhận và kiểm tra mỗi bản
 
+Đối chiếu [bảng sẵn sàng phát hành](READINESS.md) theo số bước. Ghi các mã đến hạn và bằng chứng vào biên bản. Khi công việc liên quan đến bước sau, chỉ kiểm tra phạm vi đã triển khai và ghi rõ phần cần thử lại.
+
 1. **Trước bước 01**, chuẩn bị Mac có Xcode, cấu hình ký và iPhone thử nghiệm theo hướng iOS đã chọn. Nếu chưa có thiết bị hoặc chưa cài được, ghi rõ vướng mắc. Không dùng ảnh mô phỏng để nghiệm thu.
 2. **Bước 01–08**, cài trực tiếp bản đã ký lên iPhone của người nhận qua Xcode hoặc phân phối qua TestFlight nếu đã có. Người nhận phải mở được app từ màn hình chính sau khi ngắt máy tính. Ghi thời hạn bản thử nếu có. Không đợi đến bước 09 mới cho dùng.
 3. **Mỗi lần nâng cấp**, chạy thử thao tác mới, thử trường hợp lỗi bên dưới và lặp lại thao tác chính của tất cả bước trước. Từ bước 08 phải thử cả nâng cấp giữ lịch sử và cài mới. Ẩn chức năng chưa chạy được.

@@ -11,5 +11,9 @@ Mục tiêu ban đầu, chưa có kết quả thực đo. Ghi mã bản dựng, 
 | T05 | Lặp 20 lần ở 0.5× và 1×, đổi tông +2 rồi −2 | Sai lệch vạch và mẫu dưới 50 ms mỗi vòng, không lẫn lượt, tốc độ không làm đổi tông |
 | T06 | Dùng bộ 100 ô trong đặc tả Audio, thử lại với 59 ô có giọng và 0 ô | Lượt đầu đạt 75% chính xác, hai lượt sau ẩn điểm, không chia cho 0 |
 | T07 | Chạy ngoại tuyến, kiểm tra lưu trữ, log và kết nối khi bật mạng lại, xóa lịch sử rồi mở lại | Không còn lịch sử sau xóa, không có âm thanh lưu hoặc gửi đi |
+| T08 | Chạy T03 với AirPods, tháo rồi kết nối lại khi đang hát. Ghi cả nguồn mic và đầu ra thực tế | Không dùng lại độ trễ cũ. Nếu đường âm thanh không đạt mục tiêu, cảnh báo, tắt phản hồi thiếu tin cậy và vẫn cho nghe mẫu |
+| T09 | So sánh cùng tín hiệu chuẩn trong phòng yên và khi có tiếng quạt, sau đó chỉ bật quạt 10 giây | Ghi sai số và độ phủ từng điều kiện. Khi độ tin cậy thấp thì ẩn hướng chỉnh. Tiếng quạt riêng không tạo lượt hợp lệ |
+| T10 | Luyện liên tục 60 phút, phát lại thủ công nếu chưa có lặp. Ghi pin, trạng thái nhiệt, bộ nhớ và độ trễ mỗi 15 phút, giữ cùng độ sáng và đường âm thanh | Không văng app, không mất mic hoặc gặp cảnh báo nhiệt. Đo lại T03 cuối buổi. Dùng lần đầu làm mốc so sánh pin và bộ nhớ cho bản sau |
+| T11 | Trong bản kiểm thử nội bộ, mô phỏng lỗi làm app thoát giữa buổi. Mở lại và kiểm tra báo cáo lỗi | Xác định được build và vị trí lỗi, không có dữ liệu giọng, app mở lại bình thường, lịch sử lượt đã lưu còn nguyên. Loại cơ chế gây lỗi khỏi bản phân phối |
 
 Chạy T03–T05 trên máy cũ nhất dự kiến hỗ trợ và một máy đời mới. Ghi riêng loa, tai nghe có dây và Bluetooth. Đánh dấu chưa kiểm tra cho cấu hình thiếu thiết bị. Chặn thử kín nếu còn lỗi thu ngoài ý muốn, mất dữ liệu hoặc chấm sai lượt.
