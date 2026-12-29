@@ -4,6 +4,8 @@
 
 **Hiện tại** repo mới có tài liệu. Chưa có bản cài. Bắt đầu từ bước 01.
 
+**Mục tiêu bước 01–03** · [Người tập tự sửa một chữ sau hai lượt hát](GOAL.md). Bàn giao riêng từng bước và kiểm tra kết quả học hát ở cuối bước 03.
+
 ## Cách nhận và kiểm tra mỗi bản
 
 1. **Trước bước 01**, chuẩn bị Mac có Xcode, cấu hình ký và iPhone thử nghiệm theo hướng iOS đã chọn. Nếu chưa có thiết bị hoặc chưa cài được, ghi rõ vướng mắc. Không dùng ảnh mô phỏng để nghiệm thu.
@@ -52,6 +54,8 @@ Cập nhật trạng thái theo thứ tự Chưa làm → Đang làm → Chờ a
 - [ ] **Bàn giao** — Thử lại các bước 01 đến 01 còn áp dụng, ghi kết quả và giao bản mới.
 
 ### 03 · Hát và thấy giọng thật
+
+- [ ] **Kết quả luyện tập** — Thử hai lượt theo [tiêu chí mục tiêu](GOAL.md). Ghi số người tự xác định đúng hướng và giảm sai lệch ít nhất 20 cents, mục tiêu đề xuất là 4/5 người.
 
 **Anh dùng thử** — Đeo tai nghe → Bắt đầu hát → cho phép mic → hát thấp rồi nâng giọng.
 

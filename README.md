@@ -6,6 +6,8 @@ Repo hiện chứa tài liệu thiết kế. Chưa có ứng dụng chạy đư�
 
 ## Bắt đầu
 
+Đọc trước [Mục tiêu đầu tiên và cách đo sau hai lượt hát](docs/GOAL.md). Ba bản đầu cùng phục vụ một việc là giúp người tập tự sửa một chữ hát lệch.
+
 1. Đọc [Yêu cầu sản phẩm](docs/PRD.md) và [Luồng màn hình](docs/UX.md) để hiểu buổi tập đầu tiên.
 2. Chọn công việc trong [Lộ trình](docs/ROADMAP.md) theo [Phân công AI](docs/AI_TEAM.md). Đọc [Quy ước làm việc](AGENTS.md) trước khi sửa repo.
 3. Khi xây dựng, dùng [Kiến trúc](docs/ARCHITECTURE.md), [Đặc tả âm thanh](docs/AUDIO.md) và [Kế hoạch kiểm thử](docs/TESTING.md).
