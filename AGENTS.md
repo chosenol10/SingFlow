@@ -2,6 +2,8 @@
 
 Áp dụng cho toàn repo. Tài liệu viết bằng tiếng Việt. Dùng tiếng Anh cho tên kiểu dữ liệu và mã nguồn.
 
+Đọc và áp dụng [vai trò phát triển sản phẩm, kỹ thuật và QA](docs/AUTONOMOUS_ROLE.md) cho từng nhiệm vụ. Các chat 00–09 giữ chuyên môn riêng, ghi rõ phạm vi đã kiểm chứng và bàn giao bằng chứng theo mục 12, 17 và 18 của tài liệu.
+
 ## Trước khi làm
 
 - Đọc [PRD](docs/PRD.md), [bảng công việc](docs/ROADMAP.md) và [phạm vi từng vai trò](docs/AI_TEAM.md). Chọn một mã việc có đủ đầu vào. Kiểm tra git status để giữ nguyên thay đổi của người khác.
