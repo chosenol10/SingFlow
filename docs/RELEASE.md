@@ -1,5 +1,7 @@
 # Nội dung, phát hành và vận hành
 
+Xem [quy trình từ mã nguồn đến App Store](RELEASE_PLAN.md), [phiếu duyệt](RELEASE_CHECKLIST.md) và [xử lý sự cố](INCIDENT_ROLLBACK.md).
+
 ## Hồ sơ từng bài
 
 Lưu mã rightsRef, tác giả, nguồn, chủ quyền, bằng chứng, phạm vi sử dụng, lãnh thổ, thời hạn và người duyệt trong sổ nội dung riêng. Kiểm tra riêng phần nhạc, lời hiển thị, bản thu và quyền chỉnh sửa. Chỉ đóng gói bài đã được duyệt. Không đưa hợp đồng riêng tư vào repo.

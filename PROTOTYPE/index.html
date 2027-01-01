@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SingFlow · Phòng tập</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080e16;color:#f7fafc;font:1.0625rem/1.45 system-ui;color-scheme:dark}
+main,details{max-width:440px;margin:auto;padding:20px;background:#101925;overflow-wrap:anywhere}
+main{min-height:90svh;padding-top:max(20px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:16px}
+details{color:#b6c5d5;padding-bottom:max(24px,env(safe-area-inset-bottom))}
+summary,button{cursor:pointer;min-height:44px}button{border:1px solid #73869a;background:#192838;border-radius:16px;color:inherit;padding:11px 14px;font:inherit;font-weight:600;min-height:52px;width:100%}
+button:active,[aria-pressed=true],.primary{background:#70eed1;color:#101925;border-color:transparent}
+:focus-visible{outline:3px solid #ffae80;outline-offset:2px}
+h1,h2,p{margin:0}h1{font-size:2rem;line-height:1.16;letter-spacing:-.035em}h2{font-size:1.35rem}
+small,.muted,summary{font-size:.9375rem;color:#b6c5d5}
+header,.row,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+header{font-weight:700;min-height:44px}header button,nav button{background:none;border:none;width:auto;padding:6px;color:#70eed1;min-height:44px}
+.row button{flex:1 1 74px}footer .row{width:100%}footer{margin-top:auto;gap:12px}
+section{border-radius:22px;padding:16px;background:#192838;display:grid;gap:12px}
+.accent,strong{color:#70eed1}.voice{color:#ffae80}svg{display:block;width:100%}
+#chart{background:#101925;border-radius:14px;overflow:hidden}#lyrics{font-size:1.375rem;font-weight:600;text-align:center}
+u{color:#70eed1;text-underline-offset:5px}
+#cue{text-align:center;font-weight:700;font-size:1.25rem}
+#cue[role="status"]{font-size:1rem}
+@media(max-width:360px),(max-height:700px){main{padding:12px;gap:10px}section{padding:12px;gap:8px}}
+@media(min-width:550px){main{margin-top:3vh;border-radius:32px 32px 0 0}details{border-radius:0 0 32px 32px}}
+</style>
+<nav style="text-align:center;padding:12px"><a href="phrase.html" style="color:#63f0ce;font-weight:700">Hát cả câu · So sánh hai lượt →</a><br><a href="mic.html" style="color:#b6c5d5">Thử mic một nốt</a></nav>
+<main tabindex="-1"></main>
+<details><summary>Mô phỏng UX · Không thu âm</summary>
+<p>Chọn tình huống rồi mở bài. Đường giọng và kết quả là dữ liệu minh họa. Mẫu nghe là tiếng đàn điện tử.</p>
+<label>Giọng <select id="scenario" style="min-height:44px;font:inherit"><option>Bình thường</option><option>Thiếu giọng</option><option>Im lặng</option></select></label>
+<div id="tests"></div></details>
+<script>
+const main=document.querySelector('main'),scenario=document.querySelector('select')
+const lines=['Mây bay qua đồi','Gió ru cành lá','Nắng lên bên thềm']
+const starts=[0,1100,2000,2600,4600], ends=[1100,2000,2600,4400,6000], pitches=[60,63,65,62,64]
+const btn=(label,action,style='',attrs='')=>'<button class="'+style+'" onclick="'+action+'" '+attrs+'>'+label+'</button>'
+const go=(label,page,style)=>btn(label,"show('"+page+"')",style)
+const back=(page='home')=>'<header>'+go('‹ Quay lại',page)+'SingFlow</header>'
+const row=s=>'<div class="row">'+s+'</div>'
+const foot=s=>'<footer>'+s+'</footer>'
+const simulation='<p id="simulation"><strong>Mô phỏng · Không dùng mic thật</strong></p>'
+let page,index=0,speed=1,key=0,repeat=false,allowed=false,historyRows=[],results=[],mode='',paused=false,t=0,last,frame,context,caseId=0,layout
+const settings=()=>speed+'× · '+(key===0?'Tông gốc':(key>0?'+':'')+key+' bán cung')
+let sources=[],generation=0,anchor=0,offset=0
+function stop(){
+ generation++
+ cancelAnimationFrame(frame)
+ for(const source of sources){source.stop();source.disconnect()}
+ sources=[]
+}
+function position(){return offset+Math.max(0,context.currentTime-anchor)*1000*speed}
+function schedule(){
+ offset=t
+ anchor=context.currentTime+.025
+ for(const [i,start] of starts.entries()){
+  if(ends[i]<=offset)continue
+  const a=anchor+Math.max(0,start-offset)/1000/speed
+  const b=anchor+(ends[i]-offset)/1000/speed
+  const ramp=Math.min(.008,(b-a)/2)
+  const source=context.createOscillator(), gain=context.createGain()
+  source.frequency.value=440*2**((pitches[i]+key-69)/12)
+  gain.gain.setValueAtTime(0,a).linearRampToValueAtTime(.07,a+ramp)
+    .setValueAtTime(.07,b-ramp).linearRampToValueAtTime(0,b)
+  source.connect(gain).connect(context.destination)
+  source.start(a);sources.push(source);source.stop(b)
+ }
+}
+function show(next){
+ stop();page=next;mode=''
+ let s='',title='<h1>Mây qua đồi</h1>',start=btn('Bắt đầu hát','begin()','primary','aria-describedby="simulation"')
+ switch(page){
+ case 'home':
+ s='<header><span class="accent">▂▆█▅▃　SingFlow</span>'+go('Cài đặt','settings')+'</header><h1>Hôm nay mình<br>tập câu nào?</h1><section><small>BÀI NHẬP MÔN　·　3 CÂU</small><h2>Mây qua đồi</h2><div id="chart"></div><p>Mây bay qua đồi</p>'+btn('Tập từ đầu　→',"index=0;show('setup')",'primary')+'</section>'+(historyRows.length?btn('Tiếp tục · Câu '+(historyRows.at(-1).index+1),'resumeLesson()'):'')+foot(row(go('Thư viện','library')+go('Tiến độ','progress')));break
+ case 'library':s=back()+'<h1>Thư viện</h1>'+go('Mây qua đồi · 3 câu　›','detail');break
+ case 'detail':s=back('library')+title+'<p>Chọn câu bắt đầu</p>'+lines.map((x,i)=>btn((i+1)+'　'+x,"index="+i+";show('setup')")).join('');break
+ case 'setup':
+ s=back()+title+go('Câu '+(index+1)+' · '+lines[index]+'　›','detail')+'<section><h2>Tốc độ</h2>'+row([.5,.75,1].map(v=>btn((speed===v?'✓ ':'')+v+'×',"speed="+v+";show('setup')",'','aria-pressed="'+(speed===v)+'"')).join(''))+'<h2>Tông · '+(key>0?'+':'')+key+'</h2>'+row(btn('− Hạ','shift(-1)','',key===-3?'disabled':'')+btn('Nâng +','shift(1)','',key===3?'disabled':''))+btn('Về tông gốc','shift(0)')+'</section>'+foot(btn('▷　Nghe mẫu','listen()')+simulation+start);break
+ case 'permission':s=back('setup')+'<h1>Thử quyền mic</h1>'+simulation+'<p>Chọn “Cho phép” để xem đường giọng mẫu. Trình duyệt sẽ không thu âm.</p><section><strong>Quyền mic · Mô phỏng</strong>'+btn('Cho phép','allowed=true;begin()','primary')+go('Từ chối','denied')+'</section>';break
+ case 'denied':s=back('setup')+'<h1>Mic mô phỏng đang tắt</h1><p>Bạn vẫn có thể nghe và xem lời. Bật mic mô phỏng để xem đường giọng mẫu.</p>'+btn('Nghe mẫu','listen()','primary')+go('Cài đặt mô phỏng','settings');break
+ case 'settings':s=back()+'<h1>Cài đặt</h1>'+btn('Mic mô phỏng · '+(allowed?'Bật':'Tắt'),"allowed=!allowed;show('settings')")+go('Xóa lịch sử','delete');break
+ case 'delete':s=back('settings')+'<h1>Xóa lịch sử tập?</h1><p>Bạn sẽ mất kết quả và vị trí tiếp tục.</p>'+go('Hủy','settings')+btn('Xác nhận xóa',"historyRows=[];results=[];show('home')");break
+ case 'progress':case 'results':{
+ let review=page==='results',items=review?[...results].sort((a,b)=>(a.score??101)-(b.score??101)):historyRows.slice().reverse()
+ s=back()+'<h1>'+(review?'Kết quả buổi tập':'Tiến độ')+'</h1>'+simulation+(items.length?'<small>Điểm và gợi ý chỉ minh họa, không đánh giá giọng của bạn.</small>':'<p>Chưa có câu đã hát trọn vẹn.</p>')+items.map(a=>'<section><h2>Câu '+(a.index+1)+' · '+lines[a.index]+'</h2><small>Điểm mô phỏng</small>Độ phủ '+a.cover+'%'+(a.score==null?'<p>Chưa đủ dữ liệu mô phỏng để tính điểm.</p>':'<strong>Chính xác '+a.score+'%</strong><p>'+a.tip+'</p>')+btn('Hát lại câu '+(a.index+1),'retry('+[a.index,a.speed,a.key]+')')+'</section>').join('')+foot(go('Về trang chủ','home','primary'));break}
+ case 'loading':s=back()+'<p role="status">Đang mở bài…</p>';break
+ case 'audioError':s=back('setup')+'<h1>Không phát được âm thanh</h1><p>Kiểm tra thiết bị phát và quyền phát âm thanh của trình duyệt.</p>'+btn('Thử lại','listen()','primary');break
+ case 'error':s=back()+'<h1>Không mở được bài</h1><p>Kiểm tra lại bài tập trên máy.</p>'+go('Thử lại','setup','primary');break
+ }
+ main.innerHTML=s;main.focus();if(page==='home')repeat=false;if(page==='home')draw(0,0,false)
+}
+function shift(n){key=n?Math.max(-3,Math.min(3,key+n)):0;show('setup')}
+function retry(i,v,k){index=i;speed=v;key=k;repeat=false;begin()}
+function resumeLesson(){let a=historyRows.at(-1);index=a.index;speed=a.speed;key=a.key;show('setup')}
+async function listen(resuming=false){
+ stop()
+ const request=generation
+ try{
+  if(!context||context.state==='closed')context=new AudioContext()
+  await context.resume()
+  if(request!==generation||document.hidden)return
+  if(context.state!=='running')throw Error('Audio unavailable')
+  if(!resuming){
+   try{run('sample')}catch{show('audioError')}
+   return
+  }
+  schedule();paused=false
+  document.querySelector('#cue').removeAttribute('role')
+  document.querySelector('#pause').textContent='Tạm dừng'
+  tick(performance.now())
+ }catch{if(request===generation)show('audioError')}
+}
+function begin(){if(!allowed)return show('permission');results=[];run('sing')}
+function noteAt(ms){return starts.findIndex((a,i)=>a<=ms&&ms<ends[i])}
+const word=n=>[0,1,1,2,3][n]
+function voice(ms,i){
+ let n=noteAt(ms)
+ if(n<0||caseId===2||caseId===1&&ms>2200||ms%1700<100)return null
+ return pitches[n]+(word(n)===2?[-1.25,1.4,-1][i]:0)+.19*Math.sin(ms/75)+.1*Math.sin(ms/29)
+}
+function draw(ms,i,live){
+ const chart=document.getElementById('chart'),w=chart.clientWidth||300,h=live?214:128,head=w*.35,scale=live?w/4750:w/6400
+ const x=m=>live?head+(m-ms)*scale:8+m*scale,y=p=>h/2+(62.5-p)*(live?23:13)-9
+ let s='<svg aria-hidden="true" viewBox="0 0 '+w+' '+h+'">'
+ for(let j=0;j<8;j++)s+='<path stroke="#293849" d="M0 '+y(59+j)+'h'+w+'"/>'
+ const words=lines[i].split(' '),active=noteAt(ms)
+ starts.forEach((a,n)=>{
+ let b=ends[n],top=y(pitches[n]),left=x(a),width=(b-a)*scale
+ if(n===2)s+='<path stroke="#70eed1" fill="none" d="M'+left+' '+y(63)+'v'+(top-y(63))+'"/>'
+ s+='<rect x="'+left+'" y="'+(top-6)+'" width="'+width+'" height="12" rx="6" fill="#70eed1" '+(live&&n===active?'stroke="white" stroke-width="2"':'')+'/>'
+ if(live&&n!==2&&left>=0&&left+width<=w&&width>words[word(n)].length*9+6&&getComputedStyle(document.body).fontSize==='17px')s+='<text x="'+(left+width/2)+'" y="198" text-anchor="middle" fill="white" font-size="15">'+words[word(n)]+'</text>'
+ })
+ if(live){
+ if(mode==='sing'){
+ let d='',open=false
+ for(let m=Math.max(0,ms-1800);m<=ms;m+=10){let p=voice(m,i);if(p===null){open=false;continue}d+=(open?'L':'M')+x(m)+' '+y(p);open=true}
+ for(let [color,size] of [['#101925',6],['#ffae80',3]])s+='<path d="'+d+'" stroke="'+color+'" stroke-width="'+size+'" fill="none"/>'
+ }
+ s+='<path stroke="white" stroke-width="2" d="M'+head+' 8V178"/><path fill="white" d="M'+head+' 16l-7 -12h14Z"/>'
+ let p=voice(ms,i)
+ if(mode==='sing'&&p!==null)s+='<circle cx="'+head+'" cy="'+y(p)+'" r="6" stroke="#101925" stroke-width="2" fill="#ffae80"/>'
+ document.querySelector('#lyrics').innerHTML=words.map((v,j)=>word(active)===j?'<u>'+v+'</u>':v).join(' ')
+ document.querySelector('#cue').textContent=paused?'Tạm dừng':ms<0?'Vào sau '+Math.ceil(-ms/1000):active<0?'Nghỉ':mode==='sample'?'Nghe mẫu':p===null?'Chưa nghe rõ':p-pitches[active]>.5?'↓ Hạ giọng':p-pitches[active]<-.5?'↑ Nâng giọng':'✓ Đúng cao độ'
+ }
+ chart.innerHTML=s+'</svg>'
+}
+function run(type){
+ stop();page='practice';mode=type;caseId=scenario.selectedIndex;paused=false;t=type==='sing'?-2000:0;last=performance.now()
+ main.innerHTML='<header>'+go('‹ Chuẩn bị','setup')+'Câu '+(index+1)+' / 3</header><h2>Mây qua đồi</h2><small>'+settings()+' · '+(mode==='sing'?'Giọng mô phỏng':'Mẫu')+'</small><section>'+row('<small class="accent">▬ Nốt mẫu</small><small class="voice">∿ Giọng bạn</small>')+'<div id="chart"></div><div id="lyrics"></div></section><div id="cue" class="voice"></div><footer>'+btn('Tạm dừng','toggle()','primary','id="pause"')+(mode==='sing'?row(btn('Lặp câu','loop()','','id="loop"')+go('Kết thúc','results')):btn('Phát lại','listen()'))+'</footer>'
+ main.focus()
+ if(type==='sing')loop(false)
+ else{
+  main.querySelector('section .voice').remove()
+  schedule()
+ }
+ tick(last)
+}
+function loop(change=true){if(change)repeat=!repeat;let b=document.querySelector('#loop');b.textContent='Lặp câu · '+(repeat?'Bật':'Tắt');b.setAttribute('aria-pressed',repeat)}
+function toggle(pauseReason=''){
+ if(mode==='sample'){
+  if(paused)return listen(true)
+  t=position()
+ }
+ paused=!paused;stop();last=performance.now();document.querySelector('#pause').textContent=paused?'Tiếp tục':'Tạm dừng';tick(last)
+ if(paused&&pauseReason){
+  const cue=document.querySelector('#cue')
+  cue.setAttribute('role','status')
+  cue.textContent=pauseReason+' Nhấn “Tiếp tục” để nghe tiếp.'
+ }
+}
+function tick(now){
+ if(mode==='sample'&&!paused&&context.state!=='running'){
+  if(context.state==='closed')show('audioError')
+  else toggle('Âm thanh bị gián đoạn.')
+  return
+ }
+ if(!paused)t=mode==='sample'?position():t+(now-last)*(t<0?1:speed)
+ last=now
+ if(t>=6000){
+ if(mode==='sample'){show('setup');main.querySelector('footer button').textContent='Phát lại';return}
+ let total=0,heard=0,right=0
+ for(let m=5;m<6000;m+=10){let n=noteAt(m);if(n<0)continue;total++;let p=voice(m,index);if(p!==null){heard++;if(Math.abs(p-pitches[n])<=.5)right++}}
+ let a={index,speed,key,cover:Math.round(100*heard/total),score:heard/total<.6?null:Math.round(100*right/heard),tip:(index===1?'↓ Hạ':'↑ Nâng')+' giọng ở chữ “'+lines[index].split(' ')[2]+'”.'}
+ results.push(a);historyRows.push(a)
+ if(repeat||index<2){if(!repeat)index++;run('sing')}else show('results')
+ return
+ }
+ draw(t,index,true);if(!paused)frame=requestAnimationFrame(tick)
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&page==='practice'&&!paused)
+  toggle(mode==='sample'?'Đã dừng khi bạn rời trang.':'')
+})
+document.querySelector('#tests').innerHTML=row(go('Đang tải','loading')+go('Lỗi bài','error')+go('Tiến độ','progress'))
+show('home')
+</script></html>

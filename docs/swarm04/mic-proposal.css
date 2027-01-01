@@ -1,0 +1,17 @@
+/* UX04 · Chỉ thử trong Edge. Nạp sau kiểu mặc định của mic.html. */
+nav, article section { flex-wrap: wrap; }
+article section > select { flex: 1 1 12em; padding-inline: 6px; }
+article section > button { flex: 1 1 auto; }
+:focus-visible { outline: 3px solid #ffb588; outline-offset: 3px; }
+#start[data-stop="true"] {
+  position: sticky;
+  top: max(8px, env(safe-area-inset-top));
+  bottom: max(8px, env(safe-area-inset-bottom));
+  z-index: 1;
+  box-shadow: 0 0 0 6px #08111b;
+}
+#start[data-stop="true"]:focus-visible { outline-color: #71eed6; }
+@media (max-width: 360px) {
+  main { padding-inline: 10px; }
+  article { padding-inline: 8px; }
+}

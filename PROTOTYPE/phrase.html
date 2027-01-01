@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mây qua đồi · SingFlow</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091622;color:#eff7ff;font:16px/1.5 system-ui}
+main{max-width:510px;margin:auto;padding:28px 16px}header,footer{display:flex;justify-content:space-between;align-items:center}
+header{color:#7ce7cf;font-weight:700}small,p,footer{color:#b4c7da}h1{margin:30px 0 0}p{margin:6px 0 20px}
+section{background:#13273b;border:1px solid #29435b;padding:20px 12px;border-radius:24px;text-align:center}
+#words{display:flex;justify-content:space-around;font-size:clamp(19px,6vw,29px);font-weight:650;margin:24px 0}
+span{padding:4px;border-radius:8px}span[aria-current]{background:#7ce7cf;color:#09232b;text-decoration:underline}
+#cue{font-size:24px;font-weight:700;color:#ffcb93}progress{width:100%;accent-color:#7ce7cf;height:10px}
+button{width:100%;border:0;background:#7ce7cf;color:#08252f;border-radius:15px;padding:16px;font:700 18px system-ui;margin:20px 0 10px}
+button.active{background:#ffc6ac}footer{font-size:14px}#status{min-height:3em}
+a{color:#7ce7cf}h1{margin-top:16px}button{cursor:pointer;margin:10px 0 0}
+button:disabled{opacity:.45;cursor:default}button.active{position:sticky;bottom:8px;z-index:2}
+#sample,#reset{background:#192f44;color:#cef5ef;font-size:16px;padding:11px}
+#sample{margin:0 0 12px}#words{flex-wrap:wrap}
+label{display:block;font-weight:600;text-align:left;margin:8px 0}
+select{width:100%;font:inherit;padding:10px;border-radius:10px;background:#091622;color:white;border:1px solid #577891}
+#choice,#result{margin-top:12px}#result h2{margin:0;font-size:20px}
+#metrics{display:flex;gap:8px;margin:12px 0}#metrics div{flex:1;background:#091622;border-radius:12px;padding:10px}
+#metrics strong{display:block;color:#7ce7cf;font-size:22px}#result p{margin-bottom:6px}
+</style></head><body><main>
+<header><a href="index.html">‹ SingFlow</a> <small id="mic">Mic đang tắt</small></header>
+<h1>Mây qua đồi</h1><p>Nghe mẫu, rồi hát theo chữ sáng sau hai nhịp đếm.</p>
+<label for="sample-speed">Tốc độ nghe mẫu</label>
+<select id="sample-speed" aria-describedby="sample-speed-help">
+  <option value="1" selected>1× · Tốc độ gốc</option>
+  <option value="0.75">0,75× · Nghe chậm</option>
+  <option value="0.5">0,5× · Nghe thật chậm</option>
+</select>
+<small id="sample-speed-help">Khi đang lặp, đổi tốc độ để nghe lại từ đầu câu. Cả hai lượt hát vẫn ở tốc độ 1×.</small>
+<button id="sample">▷ Nghe câu mẫu</button>
+<label><input id="loop-sample" type="checkbox" aria-describedby="loop-help"> Lặp câu mẫu</label>
+<small id="loop-help">Bỏ chọn để dừng sau vòng hiện tại, hoặc bấm Dừng mẫu để dừng ngay.</small>
+<button id="pause-sample" type="button" hidden>Tạm dừng mẫu</button>
+<p id="sample-status" role="status">Nghe mẫu không cần bật mic.</p>
+<section>
+<footer><b id="round">LƯỢT 1 / 2</b><b>6 giây</b></footer>
+<div id="words"></div>
+<progress max="6000" value="0" aria-label="Tiến độ câu hát"></progress>
+<p id="note">Đô 4 · Mi♭ 4 · Fa 4 · Rê 4 · Mi 4</p>
+<div id="cue" aria-live="polite">Sẵn sàng</div>
+</section>
+<section hidden id="choice">
+<b>Chọn một chữ anh muốn sửa</b>
+<label>Chữ cần luyện<select id="word"><option value="">Chọn chữ</option></select></label>
+<label>Hướng chỉnh<select id="direction"><option value="">Chọn hướng</option><option value="raise">Nâng giọng</option><option value="lower">Hạ giọng</option></select></label>
+<small>Hát lại cả câu với cùng mic. Chỉ chữ đã chọn được so sánh.</small>
+</section>
+<section hidden id="result" aria-live="polite"><h2 id="headline"></h2><div id="metrics"></div><p id="verdict"></p><small id="common-coverage"></small><p><small>Sai lệch càng nhỏ càng sát nốt. 100 cents = 1 bán cung.</small></p></section>
+<button type="button" id="start">Bắt đầu hát</button>
+<button hidden id="reset">Làm lại từ lượt 1</button>
+<p id="status" role="status">Khi muốn luyện hát, chọn Bắt đầu hát.</p>
+<small>Bản thử · Không lưu bản thu. Dữ liệu so sánh chỉ ở trong trang. Dùng tai nghe và phòng yên tĩnh. <a href="mic.html">Thử một nốt</a></small>
+</main><script src="lab/pitch.cjs"></script><script src="lab/evaluate.cjs"></script><script src="lab/take-contract.cjs"></script><script src="phrase.js"></script><script src="compare.js"></script></body></html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SingFlow · Hát thử bằng mic</title>
+<style>
+*{box-sizing:border-box}body{background:#08111b;color:#f5f8fb;margin:0;font:16px/1.5 system-ui;color-scheme:dark}
+main{max-width:520px;margin:auto;padding:22px 16px}nav,section,.pair{display:flex;align-items:center;justify-content:space-between;gap:10px}
+a,output{color:#71eed6}a{text-decoration:none;font-weight:700}h1{font-size:29px;margin:20px 0 0}p,small{color:#b8cad8}
+p{margin:6px 0 16px}article{background:#112131;border:1px solid #263c4f;border-radius:22px;padding:18px;text-align:center}
+button,select{font:inherit;border-radius:14px;border:1px solid #385065;background:#182f42;padding:12px;color:inherit;cursor:pointer;min-width:0}
+select{flex:1}button:disabled{opacity:.55}#start{display:block;width:100%;margin:16px 0;background:#71eed6;color:#062422;font-weight:750;border:none;font-size:18px}
+#start[data-stop=true]{background:#ffb588;color:#311704}#note{font-size:48px;line-height:1.2;font-weight:750;margin-top:10px}
+#hz{font-variant-numeric:tabular-nums;color:#b8cad8}#cue{font-size:21px;display:block;font-weight:bold;margin-top:12px}
+canvas{display:block;width:100%;height:154px;background:#0b1825;border-radius:12px;margin-top:16px}
+.pair{font-size:13px;color:#b8cad8}#status{font-size:14px;text-align:center}#state{font-size:14px}meter{width:42%;accent-color:#71eed6}
+nav,article section{flex-wrap:wrap}article section>select{flex:1 1 12em;padding-inline:6px}article section>button{flex:1 1 auto}
+:focus-visible{outline:3px solid #ffb588;outline-offset:3px}
+#start[data-stop=true]{position:sticky;top:8px;bottom:8px;z-index:1;box-shadow:0 0 0 6px #08111b}
+@media(max-width:360px){main{padding-inline:10px}article{padding-inline:8px}}
+</style></head><body><main>
+<nav><a href="index.html">‹ SingFlow</a><span id="state">Mic đang tắt</span></nav>
+<a href="phrase.html">Hát cả câu · So sánh hai lượt →</a>
+<h1>Hát thử bằng mic</h1>
+<p>Nghe nốt mẫu rồi ngân “a”. Giữ đường giọng màu cam gần vạch xanh.</p>
+<article>
+<section><select id="target" aria-label="Nốt mục tiêu"></select><button id="play">▷ Nghe nốt</button></section>
+<div id="note">—</div><div id="hz">Chưa có giọng</div>
+<div style="position:relative"><canvas width="800" height="308" aria-label="Cao độ giọng trong bốn giây gần nhất"></canvas>
+<small style="position:absolute;left:6px;top:4px">+300</small><small style="position:absolute;left:6px;bottom:4px">−300</small></div>
+<div class="pair"><span>4 giây trước</span><span>Hiện tại</span></div>
+<output id="cue">Sẵn sàng</output>
+</article>
+<button id="start">Bắt đầu hát</button>
+<section><label for="level">Mức tín hiệu</label><meter id="level" max="1" value="0"></meter></section>
+<p role="status" id="status">Chọn Cho phép khi trình duyệt hỏi quyền dùng mic.</p>
+<small>Âm thanh được phân tích trên máy, không lưu bản thu hay gửi đi. Dừng mic khi rời trang. Bản thử đo một nốt, chưa chấm cả câu.</small>
+</main><script src="lab/pitch.cjs"></script><script src="mic.js"></script></body></html>

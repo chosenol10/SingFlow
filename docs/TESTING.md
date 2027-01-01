@@ -17,3 +17,12 @@ Mục tiêu ban đầu, chưa có kết quả thực đo. Ghi mã bản dựng, 
 | T11 | Trong bản kiểm thử nội bộ, mô phỏng lỗi làm app thoát giữa buổi. Mở lại và kiểm tra báo cáo lỗi | Xác định được build và vị trí lỗi, không có dữ liệu giọng, app mở lại bình thường, lịch sử lượt đã lưu còn nguyên. Loại cơ chế gây lỗi khỏi bản phân phối |
 
 Chạy T03–T05 trên máy cũ nhất dự kiến hỗ trợ và một máy đời mới. Ghi riêng loa, tai nghe có dây và Bluetooth. Đánh dấu chưa kiểm tra cho cấu hình thiếu thiết bị. Chặn thử kín nếu còn lỗi thu ngoài ý muốn, mất dữ liệu hoặc chấm sai lượt.
+
+## ARC01 · Hợp đồng v1 trước tích hợp
+
+| Mã | Đầu vào và kết quả cần kiểm tra |
+|---|---|
+| D01 | Đọc [JSON mẫu](DATA_SCHEMA.md) được ba nốt, hai chữ, nghỉ tại 1000 ms, sáng “lên” tại 1200 ms. Từ chối từng biến thể thiếu tempoBpm, tonic H, schemaVersion 2, text khác trong s1, nốt chồng, file quá giới hạn. Loại TEST khỏi bản phát hành |
+| D02 | Mốc bài 1000, đồng hồ 5000, capture 7040, offset 40 ms, speed 0.5 cho 2000 ms. MIDI 69 +2 cho 493.88 Hz. MIDI 127 +1 bị chặn. Thử ô cuối 5 ms và hai khung cách đều tâm |
+| D03 | Gửi khung epoch trước sau resume, ended cũ sau loop, cấp quyền sau leave. Không đổi điểm hoặc mở mic lại. Làm đầy hàng đợi phải hủy điểm. Gửi ended hai lần chỉ có một Attempt |
+| D04 | Nâng cấp kho có Resume và Attempt, đổi version bài, thử ghi trùng, xóa rồi gửi yêu cầu ghi cũ. Không tiếp tục sai phiên bản hoặc khôi phục dữ liệu đã xóa |

@@ -1,0 +1,4 @@
+2026-12-29T05:12:56.465Z Edge 159.0.4402.78 390x844 fdffe21009ebaab7ab4f1e9043dab2115778d7074b333d5213b0e448b346db25
+PASS sample pause/resume SVG
+PASS simulated deny/back/allow
+PASS loop enabled, bay then rest

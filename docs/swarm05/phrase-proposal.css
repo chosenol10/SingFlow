@@ -1,0 +1,9 @@
+/* UX05 · Thử sau stylesheet hiện tại */
+main { overflow-wrap: anywhere; }
+header, footer, #metrics { flex-wrap: wrap; gap: 8px; }
+#metrics div { flex: 1 1 7em; min-width: 0; }
+#metrics strong { font-variant-numeric: tabular-nums; }
+select { min-width: 0; padding-inline: 5px; }
+button.active { top: 8px; box-shadow: 0 0 0 4px #091622; }
+:focus-visible { outline: 3px solid #ffcb93; outline-offset: 3px; }
+@media(max-width:360px){main{padding:12px 10px}section{padding:12px 8px}}

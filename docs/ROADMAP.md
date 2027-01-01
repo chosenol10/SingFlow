@@ -4,6 +4,20 @@
 
 **Hiện tại** repo mới có tài liệu. Chưa có bản cài. Bắt đầu từ bước 01.
 
+| Việc điều phối | Phụ trách | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| SW10 · Nghe chậm câu mẫu theo lời | Điều phối và Chat 00–09 | Đang làm, mic thật hoãn | [Biên bản](swarm10/README.md) |
+| SW10b · Đổi tốc độ khi lặp | Điều phối, 04 và 06 | Đang làm | [Kiểm thử](swarm10/README.md) |
+| REV01 · Kiểm toán kế hoạch ARC01 và PM01 | 09 · Reviewer độc lập (Codex) | Đang làm | [Đánh giá v0.1](../INDEPENDENT_REVIEW.md) |
+| SEC01 · Mô hình đe dọa MVP | 07 · Security (Codex) | Đang làm | [Phân tích v0.1](THREAT_MODEL.md) · [Biên bản](SECURITY_REPORT.md) |
+| CI01 · Thiết kế quy trình phát hành | 08 Release (Codex) | Đang làm | [Biên bản v0.1](handoffs/CI01-design.md) |
+| Q01 · Chiến lược và kiểm thử độc lập MVP | QA (Codex) | Đang làm | [Kế hoạch](qa/TEST_PLAN.md) · [Biên bản](qa/TEST_REPORT.md) |
+| A01 · Nghiên cứu kiến trúc âm thanh | Audio (Codex) | Đang làm | [Đề xuất v0.1](AUDIO_ARCHITECTURE.md) · [Biên bản](BENCHMARK_REPORT.md) |
+| ARC01 · Kiến trúc MVP | Principal Software Architect (Codex) | Đang làm | [Đề xuất v0.2](ARCHITECTURE.md) |
+| U01 · Thiết kế luồng luyện và Piano Roll | UX (Codex) | Đang làm | [Biên bản thiết kế v0.1](handoffs/U01-ux-01.md) |
+| PM01 · Đánh giá, lập điều lệ và kế hoạch MVP | 00 · PM (Codex) | REVIEW | [Điều lệ và bảng việc](PROJECT.md) |
+| P01 · Định nghĩa sản phẩm và chuẩn bị phỏng vấn | Product / BA (Codex) | Đang làm | [Đề xuất v0.1](PRODUCT_VISION.md) · Chưa phỏng vấn |
+
 **Mục tiêu bước 01–03** · [Người tập tự sửa một chữ sau hai lượt hát](GOAL.md). Bàn giao riêng từng bước và kiểm tra kết quả học hát ở cuối bước 03.
 
 ## Cách nhận và kiểm tra mỗi bản
@@ -24,6 +38,7 @@ Cập nhật trạng thái theo thứ tự Chưa làm → Đang làm → Chờ a
 | 01 | Nghe và tập theo một câu | iOS + Content | Chưa làm | — |
 | 02 | Nhìn lời chạy theo nốt | UX + iOS | Chưa làm | — |
 | 03 | Hát và thấy giọng thật | Audio + iOS + QA | Chưa làm | — |
+| WEB05 | Hát cả câu và so sánh hai lượt trên trình duyệt | Điều phối SingFlow | REVIEW_REQUIRED | [Kết quả và giới hạn](swarm05/README.md) |
 | 04 | Luyện lặp câu khó | iOS + UX | Chưa làm | — |
 | 05 | Tập chậm mà giữ tông | Audio + iOS | Chưa làm | — |
 | 06 | Chỉnh tông vừa giọng | Audio + UX | Chưa làm | — |
@@ -62,7 +77,7 @@ Cập nhật trạng thái theo thứ tự Chưa làm → Đang làm → Chờ a
 **Anh dùng thử** — Đeo tai nghe → Bắt đầu hát → cho phép mic → hát thấp rồi nâng giọng.
 
 - [ ] **Triển khai (A01, I02, Q01)** — Tích hợp bộ đo với màn hình đang dùng. Hiện đường giọng, hướng nâng hoặc hạ và nút kết thúc. Dừng thu khi rời màn hình.
-- [ ] **Kiểm tra** — Đường giọng đi lên khi nâng giọng, biến mất khi im lặng. Kiểm tra bằng tín hiệu chuẩn và chạy T01–T04 trên máy thật. Ghi độ trễ và đường âm thanh.
+- [ ] **Kiểm tra** — Đường giọng đi lên khi nâng giọng, biến mất khi im lặng. Kiểm tra bằng tín hiệu chuẩn và chạy T01–T04, T08–T10 trên máy thật theo KT04. Ghi độ trễ và đường âm thanh.
 - [ ] **Tình huống cần xử lý** — Từ chối quyền vẫn nghe và xem lời được. Nếu lọt âm hoặc trễ vượt mục tiêu, giữ bản 02 làm bản ổn định đến khi sửa xong.
 - [ ] **Bàn giao** — Thử lại các bước 01 đến 02 còn áp dụng, ghi kết quả và giao bản mới.
 

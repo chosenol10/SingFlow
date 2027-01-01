@@ -1,0 +1,19 @@
+2026-12-29T05:12:12.837Z win32 10.0.19045 v24.19.0
+HEAD 1e35f6727e9ddb795de8e3312fb790ec023c1307 working tree
+Swift / Xcode files (nonignored) []
+PRD SHA256 d474480d36ffecc396422d1fffc2e0ce8a5a48c0aa6e9e177ddc9881c171605d
+ARCHITECTURE SHA256 f8e748e9992c324aff9255c8e52cc63f63bb5deb58933e8879becacfd99c1036
+AUDIO SHA256 93de48d09ca5a81e721169879f03f46046e0640d0bd9a879b1dbde647cd33cb6
+TESTING SHA256 da81d9b7ba56014dad4ba0c0703c58f5ed79ef107bcfbf43700b062829b2be74
+UX SHA256 b918177787a0baa1dbe67d1ed564ae717000d357603500e1710f34c2935b7c73
+GOAL SHA256 b2d944d450b22c234ab56765f6f89405e8217dea29cbcc4179ada7ccd5d8562d
+READINESS SHA256 2c6288b6edd69223aa58e9de979a17b2865574fc7d5ed4335610949c40a2ccf4
+ROADMAP SHA256 f44b54f8c19f0f459a2eafadf972b410369b1b6726b81c09a6b9486592c6a8a5
+QA references only. No app under test.
+{ speed: 0.5, seconds: 12, position: 3000 }
+{ speed: 0.75, seconds: 8, position: 3500 }
+{ speed: 1, seconds: 6, position: 4000 }
+{ shift: -2, hz: 392 }
+{ shift: 0, hz: 440 }
+{ shift: 2, hz: 493.88 }
+24 unique cases, T01-T11 referenced
